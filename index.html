@@ -718,6 +718,11 @@ function setPageArt(){
 function revealSecret(e){
   e.stopPropagation();
   if(secretWrap.classList.contains('unlocked'))return;
+  if(!isPlusMember()){
+    plusNote.textContent='Bu gizli sayfa Plus üyelerine açık. FOREVYE ID ile bağlanıp Plus üyeliğini etkinleştir.';
+    window.dispatchEvent(new CustomEvent('forevye-subscriptions:open'));
+    return;
+  }
   sound('wind');
   secretWrap.classList.add('wind-active','unlocked');
   secretWrap.classList.remove('locked');
@@ -732,6 +737,15 @@ plusBtn.addEventListener('click',revealSecret);
 
 function openBook(){
   if(opened)return;
+  if(window.FOREVYE_ID && window.CEVAPLAR_KITABI_CHECKED===false){
+    hint.textContent='Plus üyeliği kontrol ediliyor…';
+    window.FOREVYE_ID.subscriptionState(true).then(rows=>{
+      const nowSec=Math.floor(Date.now()/1000);
+      window.CEVAPLAR_KITABI_PLUS=rows.some(r=>r.active===true&&Number(r.expires_at)>nowSec&&['plus','premium','pro','unlimited'].includes(String(r.tier).toLowerCase()));
+      window.CEVAPLAR_KITABI_CHECKED=true;
+    }).catch(()=>{window.CEVAPLAR_KITABI_PLUS=false;window.CEVAPLAR_KITABI_CHECKED=true;}).finally(()=>openBook());
+    return;
+  }
   const quota=consumeOpen();
   if(!quota.allowed){
     updateQuotaUI();
@@ -786,5 +800,6 @@ updateQuotaUI();
 
 </script>
   <script defer src="./forevye-id.js" data-app-id="cevaplar-kitabi"></script>
+<script defer src="./forevye-subscriptions.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ Her rastgele cevap için cevap indeksine bağlı SVG illüstrasyonu oluşturulur
 2. Settings → Pages → Deploy from a branch → main → root seçin.
 3. Kaydedip yayın URL'sini bekleyin.
 
-Plus kilidi prototip olarak görsel çalışır; gerçek kullanıcı/ödeme doğrulaması içermez.
+Plus erişimi FOREVYE ID hesabına bağlı abonelikten doğrulanır. Ücretsiz kullanıcı günde 5 açılış yapabilir; Plus üyeliği bu sınırı kaldırır ve gizli sayfayı açar. Abonelik satın alımı uygulamadaki ✦ Plus panelinden yapılır.
 
 
 ### Özgün SVG illüstrasyonlar
